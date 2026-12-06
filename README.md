@@ -1,4 +1,3 @@
-# ingryd-site-joias
 # Ingryd Joias — Catálogo Digital & Vitrine Editorial
 
 Catálogo digital mobile-first desenvolvido para a **Ingryd Joias**, projetado para oferecer uma experiência visual sofisticada com pedidos e atendimento direto via **WhatsApp**, além de um painel administrativo protegido para gerenciamento prático do acervo pelo celular ou computador.
