@@ -1,51 +1,55 @@
 # Ingryd Joias — Catálogo Digital & Vitrine Editorial
 
-Catálogo digital mobile-first desenvolvido para a **Ingryd Joias**, projetado para oferecer uma experiência visual sofisticada com pedidos e atendimento direto via **WhatsApp**, além de um painel administrativo protegido para gerenciamento prático do acervo pelo celular ou computador.
+Catálogo digital *mobile-first* desenvolvido para a **Ingryd Joias**, projetado para oferecer uma experiência visual sofisticada com atendimento direto via **WhatsApp**, além de um painel administrativo seguro para gerenciamento prático das peças pelo celular ou computador.
 
 ---
 
 ## 💎 Visão Geral
 
-- **Foco em Conversão:** Sem fricção de carrinho ou checkout burocrático. O cliente escolhe a peça e clica em **"Pedir pelo WhatsApp"**, abrindo a conversa com o nome da joia, valor e referência já preenchidos.
-- **Design Editorial & Mobile-First:** Paleta refinada (*ivory*, *espresso* e toques dourados), tipografia clássica (Cormorant Garamond e Inter) e layout fluido para telas de smartphones.
-- **Painel Administrativo Prático:** A administradora pode cadastrar, editar, ocultar e excluir joias, reordenar fotos e alterar o contato da loja sem precisar programar.
+- **Foco em Conversão:** Sem fricção de carrinho de compras ou cadastro demorado. A cliente escolhe a peça e clica em **"Pedir pelo WhatsApp"**, abrindo a conversa com o link direto da joia, nome, valor e referência já preenchidos.
+- **Card de Prévia no WhatsApp:** Cada peça possui seu link exclusivo (`/joia/nome-da-peca`) com tags Open Graph que exibem automaticamente a foto real da joia, nome e preço ao compartilhar o link.
+- **Design Editorial & Mobile-First:** Paleta refinada (*ivory*, *espresso* e toques dourados), tipografia clássica (Cormorant Garamond e Inter) e layout fluido otimizado para telas de smartphones.
+- **Painel Administrativo Prático:** A administradora pode cadastrar, editar, ocultar e excluir joias, gerenciar até 3 fotos por peça, definir selos/destaques e atualizar o contato da loja sem precisar mexer em código.
 
 ---
 
-## 🚀 Funcionalidades por Ciclo (PDCA)
+## 🚀 Funcionalidades
 
-### Ciclo 1 — Vitrine & Catálogo Interativo
-- **Filtros Dinâmicos:** Filtro por categoria (Anéis, Colares, Brincos, Pulseiras, Alianças) e por material (Ouro, Prata, Semijoia).
-- **Busca em Tempo Real:** Campo de busca por nome, categoria ou material.
-- **Cards de Produto:** Exibição com status (*Disponível*, *Sob encomenda*, *Esgotado*), preço formatado em Real (BRL) e tags de material.
-- **Link Inteligente do WhatsApp:** Geração automática da mensagem personalizada de interesse ou lista de espera.
+### 1. Vitrine & Catálogo Interativo
+- **Filtros Dinâmicos:** Filtro rápido por categoria (Anéis, Colares, Brincos, Pulseiras, Alianças) e por material (Ouro, Prata, Semijoia).
+- **Busca em Tempo Real:** Localização instantânea por nome, categoria ou material.
+- **Destaques e Selos:** Marcação de peças em destaque (priorizadas no topo da vitrine) e selos customizados (ex.: *"Mais Vendida"*, *"Lançamento"*).
+- **Cards com Status:** Exibição clara de disponibilidade (*Disponível*, *Sob encomenda*, *Esgotado*), preço formatado em Reais (BRL) e tags de material.
+- **Botão Compartilhar:** Uso da *Web Share API* nativa no celular (compartilhamento direto para WhatsApp e redes sociais) e cópia de link no computador.
 
-### Ciclo 2 — Supabase & Gestão Administrativa
-- **Banco de Dados Relacional:** PostgreSQL no Supabase com tabelas `products`, `store_settings`, `profiles` e controle de permissões (`user_roles`).
-- **Painel `/admin` Protegido:** Login exclusivo via Supabase Auth com proteção de rota e bloqueio de cadastro público.
-- **Gerenciamento de Produtos:** Cadastro completo com nome, categoria, material, preço, status, descrição e visibilidade instantânea.
-- **Upload com Compressão Leve:** Redimensionamento automático no navegador antes do envio ao bucket (redução para ~1600 px e qualidade 86%), economizando franquia de dados no 4G.
-- **Configurações da Loja:** Campo direto no painel para atualizar o WhatsApp e o nome da loja sem alterar código.
+### 2. Galeria Visual & Zoom HD
+- **Carrossel de Fotos:** Suporte a até 3 fotos por peça com miniaturas e navegação por toque (*swipe*).
+- **Lupa de Zoom (Desktop):** Efeito de lente de alta definição ao passar o cursor do mouse sobre a imagem.
+- **Pinch-to-Zoom (Mobile):** Toque duplo e gesto de pinça para ampliar os detalhes da joia em tela cheia sem quebrar a rolagem do catálogo.
 
-### Ciclo 3 — Qualidade Visual & Institucional
-- **Carrossel de Fotos:** Suporte a até 3 fotos por peça com miniaturas e navegação por toque (swipe).
-- **Lente de Zoom (Desktop):** Efeito de lupa de alta precisão ao passar o cursor do mouse sobre a peça.
-- **Pinch-to-Zoom (Mobile):** Toque duplo e gesto de pinça para ampliar os detalhes da joia em tela cheia sem travar a rolagem da página.
-- **Gestão de Foto Principal:** Opção no painel para reordenar fotos e definir qual será a capa da vitrine.
-- **Páginas Institucionais:** Rotas dedicadas com padrão visual editorial:
-  - `/sobre` — História e posicionamento da marca.
-  - `/cuidados` — Guia de conservação de joias e semijoias.
-  - `/garantia` — Orientações de garantia com canal direto de suporte.
+### 3. Páginas Institucionais & Suporte
+- **Navegação Completa:** Cabeçalho elegante com menu responsivo e rodapé institucional.
+- **Páginas Editoriais Dedicadas:**
+  - `/sobre` — História, essência e valores da Ingryd Joias.
+  - `/cuidados` — Guia prático de preservação de joias em ouro, prata e semijoias.
+  - `/garantia` — Orientações sobre termos de garantia com canal direto de suporte.
   - `/trocas` — Política clara de trocas e devoluções.
-- **SEO & Open Graph:** Títulos, descrições e capas configuradas para prévias elegantes ao compartilhar no WhatsApp e redes sociais.
+- **Botão Direto de Dúvidas:** Botão de WhatsApp em cada página com assunto contextualizado.
+
+### 4. Painel Administrativo (`/admin`)
+- **Acesso Protegido:** Login exclusivo via Supabase Auth com validação de perfil de administradora no servidor.
+- **Gestão de Peças:** Cadastro completo com nome, categoria, material, preço, status, descrição, coleção, selo e toggle de destaque.
+- **Compressão Leve no Navegador:** As fotos da câmera do celular são otimizadas automaticamente antes do envio ao storage, economizando tempo e dados no 4G.
+- **Gerenciador de Imagens:** Reordenação de fotos e definição visual de qual é a capa principal da peça.
+- **Configurações da Loja:** Atualização rápida do número de WhatsApp e nome comercial sem tocar em código.
 
 ---
 
 ## 🔒 Segurança & Arquitetura
 
 - **Row Level Security (RLS):** Visitantes têm permissão apenas para leitura de produtos ativos (`is_active = true`) e contato público da loja.
-- **Fotos em Storage Privado:** O bucket `jewelry-images` não fica exposto publicamente. A aplicação assina URLs temporárias apenas para as imagens de produtos visíveis.
-- **Funções de Servidor Autenticadas:** Operações administrativas rodam com checagem de permissão de `admin` no lado do servidor.
+- **Storage Privado Seguro:** O bucket de fotos (`jewelry-images`) não fica exposto publicamente. A aplicação assina URLs temporárias apenas para as imagens de produtos visíveis.
+- **Proteção Server-Side:** Operações de escrita e leitura do painel rodam com checagem de permissão de administrador no servidor (`createServerFn`). Nunca exponha a `SUPABASE_SERVICE_ROLE_KEY` no código cliente nem suba o arquivo `.env` para o GitHub.
 
 ---
 
@@ -53,22 +57,23 @@ Catálogo digital mobile-first desenvolvido para a **Ingryd Joias**, projetado p
 
 - **Frontend:** React 19, TypeScript, Tailwind CSS v4.
 - **Roteamento & SSR:** TanStack Start v1 / TanStack Router.
-- **Backend & Auth:** Supabase (PostgreSQL, Supabase Auth, Storage).
-- **Ícones & Componentes:** Lucide React, componentes shadcn/ui.
-- **Zoom & Gestos:** `react-zoom-pan-pinch`.
-- **Testes:** Vitest (testes unitários de filtros, WhatsApp, regras de acesso e validações Zod).
+- **Banco de Dados & Autenticação:** Supabase (PostgreSQL, Supabase Auth, Supabase Storage).
+- **Validação de Dados:** Zod.
+- **Ícones & UI:** Lucide React, componentes shadcn/ui.
+- **Manipulação de Imagens & Gestos:** `react-zoom-pan-pinch`.
+- **Testes Automatizados:** Vitest.
 
 ---
 
-## 💻 Como Rodar Localmente no VS Code
+## 💻 Como Rodar o Projeto Localmente
 
 ### Pré-requisitos
-- Node.js (versão 20 ou superior) ou Bun.
+- [Node.js](https://nodejs.org/) (versão 20 ou superior) ou [Bun](https://bun.sh/).
 - Git instalado.
 
 ### Passo a Passo
 
 1. **Clonar o repositório:**
    ```bash
-   git clone <URL_DO_SEU_REPOSITORIO_GITHUB>
-   cd <NOME_DO_REPOSITORIO>
+   git clone https://github.com/SEU_USUARIO/SEU_REPOSITORIO.git
+   cd SEU_REPOSITORIO
